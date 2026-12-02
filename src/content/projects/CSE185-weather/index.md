@@ -10,4 +10,4 @@ The market's implied mean is the most accurate of the three, by 0.2855 F against
 
 A separate ablation asked whether fresh observations from neighboring stations add skill. They leave MAE unchanged, +0.035 F with an interval spanning zero. Conditioning that aggregation on wind alignment produces a correction to the guidance that lowers CRPS from 1.415 to 0.879.
 
-The paper: [Market Prices Beat Guidance on Average; Cheap Buckets Did Not Pay After Costs in Our Autumn Sample](/projects/CSE185-weather/RatcliffMaxFinalProjectDraft.pdf).
+The paper: [Market Prices Beat Guidance on Average; Cheap Buckets Did Not Pay After Costs in Our Autumn Sample](/projects/CSE185-weather/CSE185-weather-draft.pdf).
