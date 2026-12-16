@@ -1,43 +1,47 @@
 ---
 title: "MEDIDA for Epidemiology"
-description: "An AM 170B class research project applying interpretable model-error discovery to epidemic models."
+description: "First-author research paper extending interpretable model-error discovery to epidemic models and COVID-19 data."
 date: "June 03 2026"
 demoURL: ""
 repoURL: ""
 ---
 
-![Global accuracy gain from a globally trained MEDIDA correction](./global_map.png)
+![Global one-step prediction improvement across training countries](./global_nearly_universal_choropleth.png)
 
-This was my AM 170B mathematical modeling research project with Alejandro Munoz, Alexander Spetzler, Anirudh Raja, and Matteo Tasso. We applied MEDIDA, which stands for Model Error Discovery with Interpretability and Data Assimilation, to synthetic epidemic models and historical COVID-19 data.
+I am first author on this paper, with Alexander Spetzler, Matteo Tasso, Alejandro Munoz, and Anirudh Raja as coauthors. The project began in my AM 170B mathematical modeling course. I continued it afterward and prepared the current manuscript for submission.
 
-The original MEDIDA paper validated the method on a chaotic physics system. Our question was whether the same sparse, interpretable model-error discovery idea could transfer into epidemiological compartment models.
+We applied MEDIDA, which stands for Model Error Discovery with Interpretability and Data Assimilation, to synthetic epidemic models and historical COVID-19 data.
+
+The original MEDIDA paper validated the method on a chaotic physics system. Our question was whether sparse, interpretable model-error discovery could transfer to epidemiological compartment models.
 
 ### Research Question
 
-Can MEDIDA be applied beyond physics systems to recover missing or inaccurate terms in epidemiological models and improve predictive accuracy?
+Can MEDIDA recover missing or inaccurate terms in epidemiological models and improve prediction?
 
-To test that, we built an imperfect model, estimated the one-step model error, regressed that error against a sparse feature library, and added the discovered correction back into the model. For the COVID case study, we used historical Our World in Data records from March 1, 2020 through January 15, 2021 and converted reported cases into approximate SIR compartments.
+We built an imperfect model, estimated one-step model error, regressed that error against a sparse feature library, and added the discovered correction back into the model. The COVID-19 case study uses historical Our World in Data records and converts reported cases into approximate SIR compartments.
 
 ### Validation Work
 
-Before moving to real epidemic data, we checked whether the implementation could recover known missing terms in synthetic systems. These included SIR-family models, Lorenz-63, and the Kuramoto-Sivashinsky PDE, which mirrors the type of physics validation used in the original MEDIDA work.
+We reproduced MEDIDA on the Kuramoto-Sivashinsky PDE before moving to five synthetic epidemic benchmarks: SIR with missing recovery structure, SEIR, SIRS with waning immunity, SIRD with disease-induced mortality, and saturating incidence.
 
-![Kuramoto-Sivashinsky PDE comparison](./hovmoller_comparison.png)
+![Kuramoto-Sivashinsky reconstruction](./ks_spacetime_triptych.png)
+
+Under noise-free conditions MEDIDA recovered the missing terms, with tendency-error improvements of 170x to 1676x. Under 0.3% Gaussian observation noise, tendency-error gains remained 4.8x to 21.1x and coefficient-error gains 2.0x to 16.6x.
 
 ### COVID Case Study
 
-The COVID analysis used a simple SIR model with constant transmission and recovery parameters as the imperfect baseline. MEDIDA then learned sparse corrections from both individual countries and a globally aggregated training set, then evaluated whether those corrections improved one-step predictions locally, globally, and across future epidemic waves.
+The COVID analysis trained on 48 sovereign OWID countries and evaluated single-country fits for Italy, Sweden, and India. Pooled MEDIDA reduced one-step prediction residuals relative to an early-growth SIR baseline at 97.7% of held-out locations. The global model also removed the negative overshoot produced by rolling forward India's single-country fit.
 
-![Italy epidemic curve and prediction residuals](./epidemic_curve_residuals.png)
+![Italy epidemic curve and prediction residuals](./italy_epidemic_curve_residuals.png)
 
-The project intentionally frames these as modeling experiments rather than epidemiological forecasts. The COVID results rely on reported-case data, undercount assumptions, and a 14-day infectious window, so the value is in testing interpretable model-error recovery rather than making clinical or policy claims.
+Free-running 1-, 7-, and 14-day rollout benchmarks show the main limitation. Enforcing RK4 integration, mass-conserving fluxes, and boundary constraints cut 14-day median RMSE from 804.1 to 412.3 per 100k and eliminated negative compartments, but the resulting autonomous global polynomial only tied constant OLS-fitted SIR and trailed time-varying beta SIR and rolling incidence updates. Real COVID-19 data is driven by policy and variant forcing that an autonomous correction does not capture, so the paper frames the COVID results as a diagnostic of where one-step residual fitting stops working, not as a forecasting claim.
 
-### Final Report
+### Draft
 
-You can read the full final report here: [MEDIDA for Epidemics](/projects/medida-epidemiology/MEDIDA_for_Epidemics.pdf).
+You can read the current draft here: [MEDIDA for Epidemics](/projects/medida-epidemiology/MEDIDA_for_Epidemics.pdf).
 
 ### Technical Notes
 
 - Implemented in Python with reusable MEDIDA modules and command-line analysis scripts.
-- Generated synthetic recovery experiments, country-level COVID analyses, transfer sweeps, global maps, and failure-case plots.
-- Used Matplotlib's headless backend so experiments could run from terminal sessions and reproducibly write outputs.
+- Generated synthetic recovery experiments, country-level COVID analyses, cross-country transfer sweeps, and 5-fold rollout benchmarks.
+- Used Matplotlib's headless backend so experiments run from terminal sessions and write outputs reproducibly.
