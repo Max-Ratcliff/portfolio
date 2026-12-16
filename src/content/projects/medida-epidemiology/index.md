@@ -1,14 +1,14 @@
 ---
 title: "MEDIDA for Epidemiology"
 description: "First-author research paper extending interpretable model-error discovery to epidemic models and COVID-19 data."
-date: "June 03 2026"
+date: "December 14 2026"
 demoURL: ""
 repoURL: ""
 ---
 
 ![Global one-step prediction improvement across training countries](./global_nearly_universal_choropleth.png)
 
-I am first author on this paper, with Alexander Spetzler, Matteo Tasso, Alejandro Munoz, and Anirudh Raja as coauthors. The project began in my AM 170B mathematical modeling course. I continued it afterward and prepared the current manuscript for submission.
+I am first author on this paper, with Alexander Spetzler, Matteo Tasso, Alejandro Munoz, and Anirudh Raja as coauthors. All five of us contributed to the project during my AM 170B mathematical modeling course. The other coauthors stopped working on it in April 2026, and I have led the continued analysis, writing, and revisions since then to prepare the manuscript for submission.
 
 We applied MEDIDA, which stands for Model Error Discovery with Interpretability and Data Assimilation, to synthetic epidemic models and historical COVID-19 data.
 
@@ -38,7 +38,7 @@ Free-running 1-, 7-, and 14-day rollout benchmarks show the main limitation. Enf
 
 ### Draft
 
-You can read the current draft here: [MEDIDA for Epidemics](/projects/medida-epidemiology/MEDIDA_for_Epidemics.pdf).
+You can read the current draft here (last updated December 14, 2026): [MEDIDA for Epidemics](/projects/medida-epidemiology/MEDIDA_for_Epidemics.pdf).
 
 ### Technical Notes
 
