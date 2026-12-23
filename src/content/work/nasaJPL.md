@@ -1,8 +1,8 @@
 ---
 company: "NASA Jet Propulsion Laboratory"
-role: "Machine Learning Intern"
+role: "Robotics Machine Learning Intern"
 dateStart: "06/01/2026"
-dateEnd: "Current"
+dateEnd: "Aug 2026"
 ---
 
-Building a training dataset from Mars orbital imagery and rover navigation pictures to develop a foundational model for Mars. Focused on Martian image captioning and detection of scientifically significant images, with the longer-term goal of deploying a lightweight model onboard spacecraft to perform autonomous image analysis under severe downlink bandwidth constraints.
+I built a Python pipeline that used image coordinates to match named targets in Mars rover images with scientific descriptions. It produced training data for a vision-language model, with short and detailed captions and question-answer pairs for each matched example.

@@ -5,4 +5,4 @@ dateStart: "01/01/2026"
 dateEnd: "04/30/2026"
 ---
 
-Investigated whether Spiking Neural Networks can align with biological latent manifolds by adapting Joint-Embedding Predictive Architectures to neural population data. Built snnTorch and LeJEPA training pipelines with LIF neurons, spike binning, and Canonical Correlation Analysis metrics to compare artificial neural trajectories against biological activity.
+I trained spiking neural networks with snnTorch and a LeJEPA teacher. I implemented a loss based on canonical correlation to align the two networks’ learned representations.
