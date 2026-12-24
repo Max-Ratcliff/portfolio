@@ -51,7 +51,7 @@ const work = await Promise.all(
           <p class="animate">
             As a robotics machine learning intern at <strong>NASA Jet Propulsion Laboratory</strong>,
             I built a Python pipeline to generate training data for a Mars vision-language model.
-            I corrected target names in Whisper transcripts, gathered the scientific discussion
+            I flagged possible errors in Whisper transcripts with fuzzy matching. I used a language model and a dictionary of target names to correct them. I gathered the scientific discussion
             about each target and retrieved its rover images. Each image’s coordinates told the
             captioning model which feature to describe.
           </p>
@@ -100,7 +100,7 @@ const work = await Promise.all(
             work.map((entry) => (
               <li>
                 <div class="text-sm opacity-75">
-                  {dateRange(entry.data.dateStart, entry.data.dateEnd)}
+                  {dateRange(entry.data.dateStart, entry.data.dateEnd, entry.data.startYearOnly)}
                 </div>
                 <div class="font-semibold text-zinc-100">
                   {entry.data.company}

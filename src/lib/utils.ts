@@ -20,7 +20,7 @@ export function readingTime(html: string) {
   return `${readingTimeMinutes} min read`;
 }
 
-export function dateRange(startDate: Date, endDate?: Date | string): string {
+export function dateRange(startDate: Date, endDate?: Date | string, startYearOnly = false): string {
   const startMonth = startDate.toLocaleString("default", { month: "short" });
   const startYear = startDate.getFullYear().toString();
   let endMonth;
@@ -36,5 +36,5 @@ export function dateRange(startDate: Date, endDate?: Date | string): string {
     }
   }
 
-  return `${startMonth}${startYear} - ${endMonth}${endYear}`;
+  return `${startYearOnly ? "" : startMonth + " "}${startYear} - ${endMonth ? endMonth + " " : ""}${endYear}`;
 }

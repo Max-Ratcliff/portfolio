@@ -16,6 +16,7 @@ const work = defineCollection({
     company: z.string(),
     role: z.string(),
     dateStart: z.coerce.date(),
+    startYearOnly: z.boolean().optional(),
     dateEnd: z.union([z.coerce.date(), z.string()]),
   }),
 });
