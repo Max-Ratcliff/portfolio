@@ -3,7 +3,7 @@ title: "MEDIDA for Epidemiology"
 description: "First-author research paper extending interpretable model-error discovery to epidemic models and COVID-19 data."
 date: "December 14 2026"
 demoURL: ""
-repoURL: ""
+repoURL: "https://github.com/Max-Ratcliff/AM170B-Medida-Epidemiology"
 ---
 
 ![Global one-step prediction improvement across training countries](./global_nearly_universal_choropleth.png)
@@ -30,11 +30,11 @@ Under noise-free conditions MEDIDA recovered the missing terms, with tendency-er
 
 ### COVID Case Study
 
-The COVID analysis trained on 48 sovereign OWID countries and evaluated single-country fits for Italy, Sweden, and India. Pooled MEDIDA reduced one-step prediction residuals relative to an early-growth SIR baseline at 97.7% of held-out locations. The global model also removed the negative overshoot produced by rolling forward India's single-country fit.
+The COVID analysis trained on 48 sovereign OWID countries and evaluated single-country fits for Italy, Sweden, and India. Pooled MEDIDA reduced one-step prediction residuals relative to an early-growth SIR baseline at 171 of 175 eligible held-out locations (97.7%). The global model also removed the negative overshoot produced by rolling forward India's single-country fit.
 
 ![Italy epidemic curve and prediction residuals](./italy_epidemic_curve_residuals.png)
 
-Free-running 1-, 7-, and 14-day rollout benchmarks show the main limitation. Enforcing RK4 integration, mass-conserving fluxes, and boundary constraints cut 14-day median RMSE from 804.1 to 412.3 per 100k and eliminated negative compartments, but the resulting autonomous global polynomial only tied constant OLS-fitted SIR and trailed time-varying beta SIR and rolling incidence updates. Real COVID-19 data is driven by policy and variant forcing that an autonomous correction does not capture, so the paper frames the COVID results as a diagnostic of where one-step residual fitting stops working, not as a forecasting claim.
+Free-running 1-, 7-, and 14-day rollout benchmarks show the main limitation. Enforcing RK4 integration, mass-conserving fluxes, and boundary constraints cut 14-day median RMSE from 804.1 to 412.3 per 100k and eliminated negative compartments, but the resulting autonomous global polynomial showed no statistically significant difference from a constant fitted SIR model at 14 days and trailed a recent-transmission baseline. Real COVID-19 data is driven by policy and variant forcing that an autonomous correction does not capture, so the paper frames the COVID results as a diagnostic of where one-step residual fitting stops working, not as a forecasting claim.
 
 ### Draft
 
