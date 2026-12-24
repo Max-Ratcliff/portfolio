@@ -3,7 +3,7 @@ title: "ARO Lab Data Pipeline"
 description: "Measuring spore morphology across roughly 4,000 microscopy frames with reusable Cellpose masks."
 date: "May 30 2025"
 demoURL: ""
-repoURL: ""
+repoURL: "https://github.com/Max-Ratcliff/AroProject"
 ---
 
 ![Data Extraction Pipeline](./image.png)
