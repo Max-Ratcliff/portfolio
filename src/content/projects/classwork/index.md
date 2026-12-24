@@ -14,7 +14,14 @@ Selected assignments and research projects from my courses at UC Santa Cruz, org
 
 For one of our C++ assignments I split an array evenly among eight threads. Some elements took much longer to process than others, so some threads finished while others still had a lot of work left. I gave each thread its own queue and let it steal 32 indices at a time when it ran out.
 
-Over five runs, the median time dropped from 6.39 seconds to 3.58 seconds. [Timings for all four schedulers](/research/scheduling.csv)
+I ran each version five times. With eight threads, taking 32 indices at a time cut the median runtime from 6.39 seconds to 3.58 seconds.
+
+| Scheduling method | Median runtime |
+| :--- | ---: |
+| Static assignment | 6.39 s |
+| One shared queue | 17.37 s |
+| Work stealing, one index at a time | 5.68 s |
+| Work stealing, 32 indices at a time | 3.58 s |
 
 ## Spring 2026
 
