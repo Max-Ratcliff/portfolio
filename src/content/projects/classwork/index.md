@@ -1,29 +1,37 @@
 ---
 title: "Classwork"
-description: "A comprehensive description of my classwork and projects from my time at UCSC"
+description: "Selected coursework in computer engineering and applied mathematics at UC Santa Cruz."
 date: "September 20 2023"
 demoURL: ""
 repoURL: "https://github.com/max-ratcliff/Classes"
 ---
 
-All of my small projects and completed assignments are archived and sorted in this repository. The projects are organized by quarter and class. Each class currently includes a short README blurb but I'll summarize them all here:
+Selected assignments and research projects from my courses at UC Santa Cruz, organized by quarter.
+
+## Fall 2026
+
+### CSE 113 · Parallel programming
+
+For one of our C++ assignments I split an array evenly among eight threads. Some elements took much longer to process than others, so some threads finished while others still had a lot of work left. I gave each thread its own queue and let it steal 32 indices at a time when it ran out.
+
+Over five runs, the median time dropped from 6.39 seconds to 3.58 seconds. [Timings for all four schedulers](/research/scheduling.csv)
 
 ## Spring 2026
 
-### CSE 100 (IP)
-Logic design, intro to verilog
+### CSE 100
+Logic design and introductory Verilog.
 
 ### AM 170B
 Research-project-based mathematical modeling course. I first-authored the [MEDIDA for Epidemiology](/projects/medida-epidemiology) paper, applying interpretable model-error discovery to synthetic epidemic models and historical COVID-19 data.
 
-### CSE 150 (IP)
-Intro to computer networks
+### CSE 150
+Introduction to computer networks.
 
 ## Winter 2026
 
 ### CMPM 118-02
 
-Undergraduate Research in AI. Currently developing the [Neuromorphic Computing Research (JEPA)](/projects/jepa-research) project, focusing on distilling latent predictive dynamics from Transformers into spiking neural networks.
+In my [neuromorphic computing research](/projects/jepa-research/), I implemented a canonical correlation loss to compare representations in two neural networks.
 
 ### CSE 120 (no projects)
 

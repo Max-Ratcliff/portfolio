@@ -12,7 +12,11 @@ I implemented a canonical correlation loss to compare two learned representation
 
 Two networks can encode the same information along different axes. A direct coordinate comparison can penalize that difference. Canonical correlation analysis finds linear combinations of the two representations that vary together.
 
-The implementation raised a second question. What if the two signals also differ in time? This [synthetic experiment](/projects/delay/) isolates that effect. It is a separate demonstration. The original project did not establish biological alignment.
+### How I implemented the loss
+
+I centered each batch of features and computed the covariance matrices for the two networks. Directions with very little variance can become unstable during whitening. I added a small diagonal term to each covariance matrix and set a lower bound on its eigenvalues before taking inverse square roots.
+
+I then computed the singular values of the whitened cross-covariance matrix. The loss was the negative sum of those values. We tracked their mean during training. We did not establish whether the loss improved downstream performance.
 
 ### Credits
 
